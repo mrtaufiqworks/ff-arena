@@ -53,8 +53,8 @@ return new class extends Migration
             $table->id();
             $table->foreignUuid('tournament_id')->constrained()->cascadeOnDelete();
             $table->string('window', 20);                           // TEAM | PLAYER | AMENDMENT | FINAL
-            $table->timestamp('opens_at');                          // stored UTC
-            $table->timestamp('closes_at');                         // stored UTC
+            $table->dateTime('opens_at');                          // stored UTC
+            $table->dateTime('closes_at');                         // stored UTC
             $table->timestamps();
             $table->unique(['tournament_id', 'window']);
         });

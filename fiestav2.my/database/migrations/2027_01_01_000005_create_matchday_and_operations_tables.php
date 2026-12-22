@@ -41,8 +41,8 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->foreignUuid('tournament_id')->constrained()->cascadeOnDelete();
             $table->string('name', 80);
-            $table->timestamp('opens_at');
-            $table->timestamp('closes_at');
+            $table->dateTime('opens_at');
+            $table->dateTime('closes_at');
             $table->boolean('is_active')->default(true);
             $table->foreignUuid('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
@@ -57,7 +57,7 @@ return new class extends Migration
             $table->string('active_key', 120)->nullable()->unique();    // tournament:player while CHECKED_IN
             $table->string('method', 16);                               // QR | MANUAL | EMERGENCY
             $table->foreignUuid('verified_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->timestamp('checked_in_at');
+            $table->dateTime('checked_in_at');
             $table->string('justification', 500)->nullable();
             $table->foreignUuid('reversed_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('reversed_at')->nullable();
@@ -213,7 +213,7 @@ return new class extends Migration
             $table->longText('payload_enc')->nullable();                // AES-256-GCM; deleted after success
             $table->string('status', 12)->default('PENDING');          // PENDING | PROCESSING | DONE | FAILED
             $table->unsignedSmallInteger('attempts')->default(0);
-            $table->timestamp('available_at');
+            $table->dateTime('available_at');
             $table->timestamp('locked_until')->nullable();
             $table->string('last_error', 500)->nullable();              // redacted
             $table->timestamp('completed_at')->nullable();

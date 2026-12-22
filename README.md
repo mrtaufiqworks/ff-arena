@@ -8,6 +8,16 @@ Futsal tournament management system built with Laravel.
 
 FF ARENA covers a futsal tournament from registration to results: eligibility rules, payments, squads, QR player cards, fixtures, standings and discipline. It is bilingual, has light and dark themes, and can be installed as a PWA.
 
+## Screenshots
+
+**Public home page**
+
+![FF ARENA home page](docs/screenshots/home.jpg)
+
+**Captain dashboard with registration progress and squad indicators**
+
+![Captain dashboard](docs/screenshots/captain-dashboard.jpg)
+
 ## Features
 
 - Team and player registration with eligibility checks
@@ -47,7 +57,7 @@ The setup scripts use fixed local paths, so clone into this exact folder:
 git clone <repository-url> C:\xampp\htdocs\zz_ffarena
 ```
 
-1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
+1. Start **MySQL** in the XAMPP Control Panel. You also need PHP 8.3 or later. If your XAMPP has an older version, put a newer PHP in `C:\xampp\php86` with `pdo_mysql` enabled.
 2. In `fiestav2.my`, run `composer install`, then `npm ci`, then `npm run build`. You need Composer and Node.js.
 3. Run `zz_setup.bat` in the main folder. It creates the `zz_ffarena` database, new local keys and fictional data.
 4. Run `zz_start.bat` and open <http://127.0.0.1:8002>.

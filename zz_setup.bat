@@ -2,10 +2,21 @@
 setlocal
 cd /d "%~dp0"
 set "PHP=C:\xampp\php\php.exe"
+REM Laravel 13 perlukan PHP 8.3+. XAMPP 8.2: letak PHP lebih baharu dalam C:\xampp\php86
+if exist "C:\xampp\php86\php.exe" set "PHP=C:\xampp\php86\php.exe"
+if exist "C:\xampp\php86\php.exe" set "PHPRC=%~dp0zz_php"
 set "MYSQL=C:\xampp\mysql\bin\mysql.exe"
 if not exist "%PHP%" (
   echo [X] PHP XAMPP tidak dijumpai di %PHP%
   pause & exit /b 1
+)
+"%PHP%" -r "exit(PHP_VERSION_ID >= 80300 ? (extension_loaded('pdo_mysql') ? 0 : 1) : 1);"
+if errorlevel 1 (
+  echo [X] Perlu PHP 8.3 ke atas dengan pdo_mysql. Yang dijumpai: %PHP%
+  "%PHP%" --ini > zz_setup.log 2>&1
+  "%PHP%" -m >> zz_setup.log 2>&1
+  pause
+  exit /b 1
 )
 echo [0] Pasang .env localhost (asal dari hosting disimpan sebagai .env.ASAL-DARI-HOSTING)...
 pushd "fiestav2.my"
@@ -33,11 +44,11 @@ del /q "bootstrap\cache\config.php" "bootstrap\cache\routes-v7.php" "bootstrap\c
 if not exist "storage\app\zz-demo-vault\data" mkdir "storage\app\zz-demo-vault\data"
 if not exist "storage\app\zz-demo-vault\documents" mkdir "storage\app\zz-demo-vault\documents"
 echo [3] Cipta jadual + peranan + konfigurasi kejohanan...
-"%PHP%" artisan migrate:fresh --seed --force
-if errorlevel 1 ( echo [X] Migrate gagal - Laravel perlukan PHP 8.2+. & pause & exit /b 1 )
-"%PHP%" artisan ffarena:vault-init
+"%PHP%" artisan migrate:fresh --seed --force > "%~dp0zz_setup.log" 2>&1
+if errorlevel 1 ( echo [X] Migrate gagal - lihat zz_setup.log. & pause & exit /b 1 )
+"%PHP%" artisan ffarena:vault-init >> "%~dp0zz_setup.log" 2>&1
 echo [4] Isi data dummy (akaun demo, sekolah, pasukan)...
-"%PHP%" zz_demo_seed.php
+"%PHP%" zz_demo_seed.php >> "%~dp0zz_setup.log" 2>&1
 if errorlevel 1 ( echo [X] Data dummy gagal & pause & exit /b 1 )
 "%PHP%" artisan storage:link >nul 2>nul
 cd /d "%~dp0"

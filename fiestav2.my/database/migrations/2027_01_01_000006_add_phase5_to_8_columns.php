@@ -50,7 +50,7 @@ return new class extends Migration
             $table->string('reason', 500);
             $table->foreignUuid('document_id')->nullable()->constrained('private_documents')->nullOnDelete();
             $table->foreignUuid('recorded_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->timestamp('refunded_at');
+            $table->dateTime('refunded_at');
             $table->timestamps();
         });
 

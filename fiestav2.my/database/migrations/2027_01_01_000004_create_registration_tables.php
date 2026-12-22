@@ -72,7 +72,7 @@ return new class extends Migration
             $table->unsignedInteger('declared_amount_cents')->nullable();
             $table->unsignedInteger('verified_amount_cents')->nullable();
             $table->string('status', 24)->default('DRAFT');            // DRAFT | PENDING_VERIFICATION | VERIFIED | REJECTED
-            $table->timestamp('uploaded_at');
+            $table->dateTime('uploaded_at');
             $table->timestamp('verified_at')->nullable();
             $table->foreignUuid('verified_by')->nullable()->constrained('users')->nullOnDelete();
             $table->string('rejection_reason', 500)->nullable();

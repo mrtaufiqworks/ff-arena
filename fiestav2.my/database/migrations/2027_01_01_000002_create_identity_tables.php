@@ -71,7 +71,7 @@ return new class extends Migration
             $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
             $table->string('purpose', 20);              // VERIFY_EMAIL | RESET_PASSWORD
             $table->char('token_hash', 64)->unique();   // SHA-256 of 256-bit random token
-            $table->timestamp('expires_at');
+            $table->dateTime('expires_at');
             $table->timestamp('used_at')->nullable();
             $table->timestamps();
             $table->index(['user_id', 'purpose']);
