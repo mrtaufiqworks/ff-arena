@@ -1,0 +1,11 @@
+# cPanel → Cron Jobs → "Once Per Five Minutes" (*/5 * * * *). ONE entry only.
+# Replace CPANELUSER. Check the PHP path with:  which php   (often /usr/local/bin/php or /opt/cpanel/ea-php83/root/usr/bin/php)
+*/5 * * * * cd /home/CPANELUSER/ffarena && /usr/local/bin/php artisan schedule:run >> /dev/null 2>&1
+
+# What the scheduler runs (routes/console.php):
+#   every 5 min  ffarena:sync --budget=50            (Google Sheets/Drive outbox retries)
+#   every 5 min  queue:work --stop-when-empty         (mail)
+#   hourly       ffarena:expire-credentials           (Player Card / QR expiry)
+#   daily 03:15  ffarena:backup --no-documents        (encrypted DB + vault backup)
+#   daily 04:10  ffarena:retention                    (DRY RUN report only)
+#   daily        auth:clear-resets, queue:prune-failed, token/outbox cleanup

@@ -1,0 +1,52 @@
+# FF ARENA — Apache / LiteSpeed configuration for the PUBLIC directory only.
+Options -Indexes -MultiViews
+
+# Never serve hidden files (.env, .git, .htpasswd …) or backup / source artefacts.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(?i:env|ini|log|sql|sqlite|bak|ffbak|ffenc|zip|tar|gz|json\.bak|lock|md|yml|yaml|sh)$">
+    Require all denied
+</FilesMatch>
+
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS (required for the camera scanner and secure cookies).
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=308,NE]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    # Long-lived caching for fingerprinted build assets only.
+    <FilesMatch "\.(?i:js|css|woff2?|png|jpg|svg)$">
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/build/assets/#"
+    </FilesMatch>
+    <Files "sw.js">
+        Header set Cache-Control "no-cache"
+        Header set Service-Worker-Allowed "/"
+    </Files>
+</IfModule>

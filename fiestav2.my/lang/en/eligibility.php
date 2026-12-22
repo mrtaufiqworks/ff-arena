@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'too_old' => 'Not eligible: players must be born in :year or later.',
+    'too_young' => 'Not eligible: players must be at least :age years old on the tournament date.',
+    'duplicate' => 'This person is already registered in this tournament edition.',
+    'squad_full' => 'Your squad has reached the maximum of :max players.',
+    'import_full' => 'Your team has reached the maximum limit of :max import players.',
+    'select_school' => 'Select the player\'s original school to determine the category.',
+    'alumni' => 'Eligible as ALUMNI of the represented school (subject to document verification).',
+    'import_school_not_permitted' => 'The player\'s original school category is not permitted for import players.',
+    'import_other_school' => 'Eligible as IMPORT: the player is not an alumnus of the represented school.',
+    'import_younger' => 'Eligible as IMPORT: only players born in :year qualify as alumni.',
+    'guardian_required' => 'The player is under :age on the tournament date: a signed guardian consent form is required.',
+    'century_ambiguous' => 'The birth year encoded in this MyKad is ambiguous. An Admin will verify the date of birth.',
+    'documents_pending' => 'Document verification is pending. The player is not officially approved until an Admin approves the record.',
+    'not_eligible' => 'The player is not eligible.',
+    'category_mismatch' => 'The category is determined automatically. This player can only be registered as :category.',
+    'passed_title' => 'Basic eligibility passed',
+    'failed_title' => 'Not eligible',
+    'slow_down' => 'Too many checks. Please wait a moment.',
+    'network_error' => 'Could not check eligibility. It will be checked again when you submit.',
+    'choose_category' => 'Born :year: choose ALUMNI (from your school) or IMPORT.',
+    'import_chosen' => 'IMPORT player (chosen by captain).',
+];

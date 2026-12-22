@@ -1,0 +1,9 @@
+# Copy to /home/CPANELUSER/ffarena/.htaccess
+# Defence in depth: if this folder is ever exposed by mistake, deny everything.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>

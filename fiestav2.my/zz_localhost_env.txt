@@ -1,0 +1,79 @@
+# FF ARENA — LOCALHOST (XAMPP) untuk demo. DATA DUMMY SAHAJA. Semua kunci di bawah ialah kunci BAHARU khas localhost.
+# Jalankan zz_setup.bat sekali, kemudian zz_start.bat -> http://127.0.0.1:8002
+APP_NAME="FF ARENA (DEMO)"
+APP_ENV=local
+APP_KEY=base64:__B64__
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8002
+APP_LOCALE=en
+APP_FALLBACK_LOCALE=en
+APP_TIMEZONE=UTC
+
+LOG_CHANNEL=daily
+LOG_LEVEL=debug
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=zz_ffarena
+DB_USERNAME=root
+DB_PASSWORD=
+
+SESSION_DRIVER=database
+SESSION_LIFETIME=120
+SESSION_ENCRYPT=true
+SESSION_SECURE_COOKIE=false
+SESSION_SAME_SITE=lax
+SESSION_HTTP_ONLY=true
+
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+FILESYSTEM_DISK=local
+
+# Emel tidak dihantar: ditulis ke storage/logs/laravel-*.log
+MAIL_MAILER=log
+MAIL_FROM_ADDRESS=noreply@ffarena.test
+MAIL_FROM_NAME="FF ARENA (DEMO)"
+
+FF_CODE_PREFIX=FF27
+FF_HSTS=false
+FF_EMAIL_DNS_CHECK=false
+FF_SESSION_IDLE_MINUTES=120
+FF_TRUSTED_PROXIES=
+
+FF_DATA_KEY_ID=d1
+FF_DATA_KEY=base64:__B64__
+FF_FILE_KEY_ID=f1
+FF_FILE_KEY=base64:__B64__
+FF_FP_MYKAD_KEY=base64:__B64__
+FF_FP_EMAIL_KEY=base64:__B64__
+FF_FP_SPM_KEY=base64:__B64__
+FF_FP_RECEIPT_KEY=base64:__B64__
+FF_QR_KEY=base64:__B64__
+
+# Vault Google DIMATIKAN — data peribadi dummy disimpan berencrypt dalam folder tempatan
+FF_DATA_VAULT_DRIVER=local_encrypted
+FF_DATA_VAULT_LOCAL_PATH=C:/xampp/htdocs/zz_ffarena/fiestav2.my/storage/app/zz-demo-vault/data
+FF_DOCUMENT_VAULT_DRIVER=local_encrypted
+FF_DOCUMENT_VAULT_LOCAL_PATH=C:/xampp/htdocs/zz_ffarena/fiestav2.my/storage/app/zz-demo-vault/documents
+FF_GOOGLE_SERVICE_ACCOUNT_JSON=
+FF_SHEET_USERS_ID=
+FF_SHEET_PLAYERS_ID=
+FF_SHEET_PAYMENTS_ID=
+FF_SHEET_DOCUMENTS_ID=
+FF_SHEET_REFUNDS_ID=
+FF_SHEET_CONSENT_ID=
+FF_GOOGLE_OAUTH_CLIENT_ID=
+FF_GOOGLE_OAUTH_CLIENT_SECRET=
+FF_GOOGLE_DRIVE_FOLDER_ID=
+
+FF_SYNC_INLINE=true
+FF_SYNC_MAX_ATTEMPTS=8
+FF_BACKUP_KEEP=3
+
+VITE_APP_NAME="${APP_NAME}"
+
+# Turnstile dimatikan di localhost (kosong = tiada semakan)
+FF_TURNSTILE_SITE_KEY=
+FF_TURNSTILE_SECRET_KEY=
+FF_TURNSTILE_HOSTNAME=

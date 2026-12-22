@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'title' => 'Disciplinary management',
+    'record' => 'Record disciplinary action',
+    'matches' => 'Matches suspended',
+    'no_match' => '— Not linked to a match —',
+    'notes' => 'Notes',
+    'currently_suspended' => 'Currently suspended players',
+    'remaining' => ':n match(es) remaining',
+    'reinstate' => 'Reinstate',
+    'suspend_player' => 'Suspend a player',
+    'suspend_hint' => 'Suspends the player and their card until reinstated.',
+    'suspend' => 'Suspend',
+    'source' => 'Source',
+    'lift' => 'Lift',
+    'recorded' => 'Disciplinary record saved.',
+    'lifted' => 'Record lifted.',
+    'player_suspended' => 'Player suspended.',
+    'player_reinstated' => 'Player reinstated.',
+    'auto_suspension' => 'Automatic suspension: :n match(es).',
+    'type_WARNING' => 'Warning',
+    'type_YELLOW' => 'Yellow card',
+    'type_RED' => 'Red card',
+    'type_SUSPENSION' => 'Suspension',
+    'type_DISQUALIFICATION' => 'Disqualification',
+];

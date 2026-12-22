@@ -1,0 +1,3 @@
+# Localhost: folder aplikasi Laravel tidak boleh dibuka terus melalui Apache.
+# Guna zz_start.bat (http://127.0.0.1:8002).
+Require all denied

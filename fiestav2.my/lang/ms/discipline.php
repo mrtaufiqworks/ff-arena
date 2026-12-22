@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'title' => 'Pengurusan tatatertib',
+    'record' => 'Rekod tindakan tatatertib',
+    'matches' => 'Perlawanan digantung',
+    'no_match' => '— Tidak dikaitkan dengan perlawanan —',
+    'notes' => 'Catatan',
+    'currently_suspended' => 'Pemain yang sedang digantung',
+    'remaining' => 'Baki :n perlawanan',
+    'reinstate' => 'Pulihkan',
+    'suspend_player' => 'Gantung pemain',
+    'suspend_hint' => 'Menggantung pemain dan kadnya sehingga dipulihkan.',
+    'suspend' => 'Gantung',
+    'source' => 'Sumber',
+    'lift' => 'Tarik balik',
+    'recorded' => 'Rekod tatatertib disimpan.',
+    'lifted' => 'Rekod ditarik balik.',
+    'player_suspended' => 'Pemain digantung.',
+    'player_reinstated' => 'Pemain dipulihkan.',
+    'auto_suspension' => 'Penggantungan automatik: :n perlawanan.',
+    'type_WARNING' => 'Amaran',
+    'type_YELLOW' => 'Kad kuning',
+    'type_RED' => 'Kad merah',
+    'type_SUSPENSION' => 'Penggantungan',
+    'type_DISQUALIFICATION' => 'Pembatalan penyertaan',
+];

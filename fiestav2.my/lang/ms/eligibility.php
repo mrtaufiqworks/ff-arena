@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'too_old' => 'Tidak layak: pemain mesti lahir pada tahun :year atau selepasnya.',
+    'too_young' => 'Tidak layak: pemain mesti berumur sekurang-kurangnya :age tahun pada tarikh kejohanan.',
+    'duplicate' => 'Individu ini telah didaftarkan dalam edisi kejohanan ini.',
+    'squad_full' => 'Skuad anda telah mencapai had maksimum :max pemain.',
+    'import_full' => 'Pasukan anda telah mencapai had maksimum :max pemain import.',
+    'select_school' => 'Pilih sekolah asal pemain untuk menentukan kategori.',
+    'alumni' => 'Layak sebagai ALUMNI sekolah yang diwakili (tertakluk kepada pengesahan dokumen).',
+    'import_school_not_permitted' => 'Kategori sekolah asal pemain tidak dibenarkan bagi pemain import.',
+    'import_other_school' => 'Layak sebagai IMPORT: pemain bukan alumni sekolah yang diwakili.',
+    'import_younger' => 'Layak sebagai IMPORT: hanya pemain yang lahir pada tahun :year layak sebagai alumni.',
+    'guardian_required' => 'Pemain berumur bawah :age tahun pada tarikh kejohanan: borang kebenaran penjaga yang ditandatangani diperlukan.',
+    'century_ambiguous' => 'Tahun lahir yang dikodkan dalam MyKad ini tidak jelas. Pentadbir akan mengesahkan tarikh lahir.',
+    'documents_pending' => 'Pengesahan dokumen belum selesai. Pemain belum diluluskan secara rasmi sehingga Pentadbir meluluskan rekod.',
+    'not_eligible' => 'Pemain tidak layak.',
+    'category_mismatch' => 'Kategori ditentukan secara automatik. Pemain ini hanya boleh didaftarkan sebagai :category.',
+    'passed_title' => 'Lulus kelayakan asas',
+    'failed_title' => 'Tidak layak',
+    'slow_down' => 'Terlalu banyak semakan. Sila tunggu sebentar.',
+    'network_error' => 'Kelayakan tidak dapat disemak. Semakan akan dibuat semula apabila anda menghantar.',
+    'choose_category' => 'Lahir :year: pilih ALUMNI (dari sekolah anda) atau IMPORT.',
+    'import_chosen' => 'Pemain IMPORT (dipilih oleh kapten).',
+];
