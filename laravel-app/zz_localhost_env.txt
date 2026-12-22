@@ -53,9 +53,9 @@ FF_QR_KEY=base64:__B64__
 
 # Vault Google DIMATIKAN — data peribadi dummy disimpan berencrypt dalam folder tempatan
 FF_DATA_VAULT_DRIVER=local_encrypted
-FF_DATA_VAULT_LOCAL_PATH=C:/xampp/htdocs/zz_ffarena/fiestav2.my/storage/app/zz-demo-vault/data
+FF_DATA_VAULT_LOCAL_PATH=C:/xampp/htdocs/zz_ffarena/laravel-app/storage/app/zz-demo-vault/data
 FF_DOCUMENT_VAULT_DRIVER=local_encrypted
-FF_DOCUMENT_VAULT_LOCAL_PATH=C:/xampp/htdocs/zz_ffarena/fiestav2.my/storage/app/zz-demo-vault/documents
+FF_DOCUMENT_VAULT_LOCAL_PATH=C:/xampp/htdocs/zz_ffarena/laravel-app/storage/app/zz-demo-vault/documents
 FF_GOOGLE_SERVICE_ACCOUNT_JSON=
 FF_SHEET_USERS_ID=
 FF_SHEET_PLAYERS_ID=

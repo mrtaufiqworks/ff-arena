@@ -66,7 +66,7 @@ Every sensitive action (approvals, reveals, exports, check-ins, result changes, 
 ## 9. Deleting a test or unwanted captain account completely
 Use the server Terminal (Super Admin / technical lead only):
 ```bash
-cd ~/fiestav2.my
+cd ~/laravel-app
 php artisan ffarena:delete-captain captain@email.com           # dry run: shows what would be deleted
 php artisan ffarena:delete-captain captain@email.com --force   # asks "yes" then deletes permanently
 ```

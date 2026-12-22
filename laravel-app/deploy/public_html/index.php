@@ -4,10 +4,10 @@
  * FF ARENA — front controller for the "split" layout (project outside the web root).
  *
  *   /home/CPANELUSER/ff_arena/      <- whole Laravel project (NOT web-accessible)
- *   /home/CPANELUSER/fiestav2.my/   <- domain document root: contents of ff_arena/public + this index.php
+ *   /home/CPANELUSER/public_html/   <- domain document root: contents of ff_arena/public + this index.php
  *
  * Also create ff_arena/.public_path containing the absolute path of the document root
- * (e.g. /home/CPANELUSER/fiestav2.my) so artisan, cron and config:cache use the same public folder.
+ * (e.g. /home/CPANELUSER/public_html) so artisan, cron and config:cache use the same public folder.
  * Set $project below if your project folder has a different name.
  */
 

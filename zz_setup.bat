@@ -19,7 +19,7 @@ if errorlevel 1 (
   exit /b 1
 )
 echo [0] Pasang .env localhost (asal dari hosting disimpan sebagai .env.ASAL-DARI-HOSTING)...
-pushd "fiestav2.my"
+pushd "laravel-app"
 if exist "zz_localhost_env.txt" (
   if exist ".env" if not exist ".env.ASAL-DARI-HOSTING" ren ".env" ".env.ASAL-DARI-HOSTING"
   copy /y "zz_localhost_env.txt" ".env" >nul
@@ -38,7 +38,7 @@ if errorlevel 1 (
 echo [1] Cipta semula pangkalan data zz_ffarena (data dummy sahaja)...
 "%MYSQL%" -u root -e "DROP DATABASE IF EXISTS `zz_ffarena`; CREATE DATABASE `zz_ffarena` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 if errorlevel 1 ( echo [X] Gagal cipta DB & pause & exit /b 1 )
-cd /d "%~dp0fiestav2.my"
+cd /d "%~dp0laravel-app"
 echo [2] Buang cache config production lama (bootstrap\cache)...
 del /q "bootstrap\cache\config.php" "bootstrap\cache\routes-v7.php" "bootstrap\cache\services.php" "bootstrap\cache\packages.php" 2>nul
 if not exist "storage\app\zz-demo-vault\data" mkdir "storage\app\zz-demo-vault\data"

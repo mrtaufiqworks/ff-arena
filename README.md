@@ -40,7 +40,7 @@ FF ARENA covers a futsal tournament from registration to results: eligibility ru
 ## Project structure
 
 ```
-fiestav2.my/
+laravel-app/
   app/         models, services, controllers
   database/    migrations and seeders
   deploy/      deployment notes
@@ -58,7 +58,7 @@ git clone <repository-url> C:\xampp\htdocs\zz_ffarena
 ```
 
 1. Start **MySQL** in the XAMPP Control Panel. You also need PHP 8.3 or later. If your XAMPP has an older version, put a newer PHP in `C:\xampp\php86` with `pdo_mysql` enabled.
-2. In `fiestav2.my`, run `composer install`, then `npm ci`, then `npm run build`. You need Composer and Node.js.
+2. In `laravel-app`, run `composer install`, then `npm ci`, then `npm run build`. You need Composer and Node.js.
 3. Run `zz_setup.bat` in the main folder. It creates the `zz_ffarena` database, new local keys and fictional data.
 4. Run `zz_start.bat` and open <http://127.0.0.1:8002>.
 

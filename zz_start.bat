@@ -18,7 +18,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-cd /d "%~dp0fiestav2.my"
+cd /d "%~dp0laravel-app"
 echo FF ARENA (demo) di http://127.0.0.1:8002  - tutup tetingkap ini untuk berhenti.
 start "" http://127.0.0.1:8002/
 cd public

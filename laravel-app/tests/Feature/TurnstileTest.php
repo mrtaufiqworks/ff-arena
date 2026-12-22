@@ -63,8 +63,8 @@ class TurnstileTest extends TestCase
     #[Test] public function login_with_a_valid_token_succeeds_and_secret_is_sent_server_side(): void
     {
         $this->registerCaptain();
-        $this->enable('fiestav2.my');
-        Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true, 'hostname' => 'fiestav2.my'])]);
+        $this->enable('example.com');
+        Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true, 'hostname' => 'example.com'])]);
         $this->post(route('login'), ['email' => 'cap@example.test', 'password' => 'Secret12345', 'cf-turnstile-response' => 'good-token'])
             ->assertRedirect(route('portal'));
         Http::assertSent(fn ($req) => $req['secret'] === '0x4AAAATESTSECRET' && $req['response'] === 'good-token');
@@ -73,7 +73,7 @@ class TurnstileTest extends TestCase
     #[Test] public function token_for_another_hostname_is_refused(): void
     {
         $this->registerCaptain();
-        $this->enable('fiestav2.my');
+        $this->enable('example.com');
         Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true, 'hostname' => 'evil.example'])]);
         $this->post(route('login'), ['email' => 'cap@example.test', 'password' => 'Secret12345', 'cf-turnstile-response' => 't'])
             ->assertSessionHasErrors('turnstile');
